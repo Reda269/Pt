@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميلودي عمار - المتجر المباشر</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --لون-رئيسي: #b07e66; --خلفية: #f6f4f0; --نص: #2c3e50; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: #333; display: flex; justify-content: center; min-height: 100vh; overflow: hidden; }
+
+        .حاوية-التطبيق {
+            width: 100%; max-width: 414px; background-color: var(--خلفية);
+            height: 100vh; position: relative; overflow-y: auto; overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        .واجهة { display: none; opacity: 0; transform: translateY(20px); transition: 0.4s ease; padding: 20px; }
+        .واجهة.نشطة { display: block; opacity: 1; transform: translateY(0); }
+
+        .شعار { font-size: 26px; font-weight: 800; color: var(--نص); text-align: center; margin: 20px 0; }
+
+        .رأس-الصفحة { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .بحث { background: #eee; border-radius: 20px; padding: 10px 15px; flex: 1; margin: 0 10px; color: #888; font-size: 14px; }
+        
+        .إعلان { 
+            background: #e3d2c3; border-radius: 20px; padding: 20px; height: 150px; 
+            display: flex; align-items: center; margin-bottom: 25px; position: relative;
+        }
+
+        .شبكة-المنتجات { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .بطاقة-منتج { 
+            background: white; border-radius: 15px; padding: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            cursor: pointer; transition: 0.2s;
+        }
+        .صورة-منتج { width: 100%; height: 140px; object-fit: cover; border-radius: 12px; }
+        .سعر-منتج { color: var(--لون-رئيسي); font-weight: 800; margin-top: 5px; }
+
+        #تفاصيل-المنتج {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: white;
+            z-index: 1000; display: none; flex-direction: column; animation: ظهور 0.4s ease;
+        }
+        @keyframes ظهور { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .صورة-كبيرة { width: 100%; height: 50vh; object-fit: cover; }
+        .محتوى-التفاصيل { padding: 30px; }
+
+        .مجموعة-إدخال { margin-bottom: 15px; }
+        .مجموعة-إدخال input { width: 100%; padding: 15px; border: 1px solid #ddd; border-radius: 12px; outline: none; }
+        .زر-رئيسي { 
+            background: var(--لون-رئيسي); color: white; border: none; padding: 16px; 
+            border-radius: 12px; width: 100%; font-size: 16px; font-weight: 700; cursor: pointer;
+        }
+
+        .شريط-سفلي {
+            position: fixed; bottom: 0; width: 100%; max-width: 414px; background: white;
+            display: none; justify-content: space-around; padding: 15px 0; border-top: 1px solid #eee;
+        }
+        .زر-نقل { text-align: center; color: #bbb; cursor: pointer; font-size: 12px; flex: 1; }
+        .زر-نقل.نشط { color: var(--لون-رئيسي); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="حاوية-التطبيق">
+
+    <div id="view-login" class="واجهة نشطة">
+        <h1 class="شعار">ميلودي عمار</h1>
+        <div class="مجموعة-إدخال"><input type="text" id="اسم-مشتري" placeholder="الاسم الكامل"></div>
+        <div class="مجموعة-إدخال"><input type="tel" id="رقم-مشتري" placeholder="رقم الهاتف"></div>
+        <button class="زر-رئيسي" onclick="دخول('buyer')">دخول للمتجر</button>
+        <button onclick="انتقال('view-seller-reg')" style="width:100%; background:none; border:none; color:var(--لون-رئيسي); margin-top:20px; font-weight:bold;">التسجيل كبائع</button>
+    </div>
+
+    <div id="view-seller-reg" class="واجهة">
+        <h1 class="شعار">ميلودي عمار</h1>
+        <h3 style="text-align:center; margin-bottom:20px;">حساب البائع</h3>
+        <div class="مجموعة-إدخال"><input type="tel" id="رقم-بائع" placeholder="رقم هاتف البائع"></div>
+        <button class="زر-رئيسي" onclick="دخول('seller')">فتح لوحة التحكم</button>
+        <button onclick="انتقال('view-login')" style="width:100%; background:none; border:none; color:#888; margin-top:20px;">رجوع</button>
+    </div>
+
+    <div id="view-store" class="واجهة">
+        <div class="رأس-الصفحة">
+            <div style="font-weight:800;">ميلودي عمار</div>
+            <div class="بحث">🔍 ابحث هنا...</div>
+            <div>🛒</div>
+        </div>
+        <div class="إعلان">
+            <div>
+                <h2 style="color:#5a3a2d">مجموعة 2026</h2>
+                <p style="font-size:12px; color:#5a3a2d">تسوق أحدث الصيحات</p>
+            </div>
+        </div>
+        <h3 style="margin-bottom:15px;">وصل حديثاً</h3>
+        <div class="شبكة-المنتجات" id="قائمة-المنتجات"></div>
+    </div>
+
+    <div id="view-dashboard" class="واجهة">
+        <h2 class="شعار">إضافة منتج</h2>
+        <div class="مجموعة-إدخال"><input type="text" id="عنوان-منتج" placeholder="اسم المنتج"></div>
+        <div class="مجموعة-إدخال"><input type="number" id="سعر-منتج" placeholder="السعر (د.ج)"></div>
+        <div class="مجموعة-إدخال"><input type="file" id="صورة-ملف" accept="image/*"></div>
+        <button class="زر-رئيسي" onclick="نشر()">نشر المنتج الآن</button>
+    </div>
+
+    <div id="تفاصيل-المنتج">
+        <button onclick="إغلاق()" style="position:absolute; top:20px; left:20px; background:white; border:none; width:40px; height:40px; border-radius:50%; font-size:20px;">✕</button>
+        <img id="صورة-تفاصيل" class="صورة-كبيرة">
+        <div class="محتوى-التفاصيل">
+            <h1 id="عنوان-تفاصيل"></h1>
+            <h2 id="سعر-تفاصيل" style="color:var(--لون-رئيسي); margin-top:10px;"></h2>
+            <p style="color:#777; margin-top:20px; line-height:1.6;">منتج عالي الجودة متوفر الآن في متجر ميلودي عمار. توصيل سريع لجميع الولايات.</p>
+            <button class="زر-رئيسي" style="margin-top:40px;">إضافة للسلة</button>
+        </div>
+    </div>
+
+    <div class="شريط-سفلي" id="شريط">
+        <div class="زر-نقل نشط" onclick="رئيسية()"><span>🏠</span><br>الرئيسية</div>
+        <div class="زر-نقل" onclick="حسابي()"><span>👤</span><br>حسابي</div>
+    </div>
+
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, push, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const إعدادات = {
+        apiKey: "AIzaSyAJOcJ3q_9olIuDynkip9K-wFJOCh4kTh4",
+        authDomain: "milod-98d67.firebaseapp.com",
+        projectId: "milod-98d67",
+        storageBucket: "milod-98d67.firebasestorage.app",
+        messagingSenderId: "93679618397",
+        appId: "1:93679618397:web:1275eb24b787121b2880b4",
+    };
+
+    const تطبيق = initializeApp(إعدادات);
+    const قاعدة = getDatabase(تطبيق);
+    const رابط_المنتجات = ref(قاعدة, 'منتجات');
+
+    window.مستخدم = null;
+
+    window.انتقال = (id) => {
+        document.querySelectorAll('.واجهة').forEach(v => v.classList.remove('نشطة'));
+        const هدف = document.getElementById(id);
+        هدف.style.display = 'block';
+        setTimeout(() => هدف.classList.add('نشطة'), 50);
+        document.getElementById('شريط').style.display = (id === 'view-store' || id === 'view-dashboard') ? 'flex' : 'none';
+    };
+
+    window.دخول = (نوع) => {
+        if(نوع === 'buyer') {
+            const اسم = document.getElementById('اسم-مشتري').value;
+            const رقم = document.getElementById('رقم-مشتري').value;
+            if(!اسم || رقم.length < 10) return alert("أدخل بيانات صحيحة");
+            window.مستخدم = { نوع, اسم, رقم };
+            انتقال('view-store');
+        } else {
+            const رقم = document.getElementById('رقم-بائع').value;
+            if(رقم.length < 10) return alert("أدخل رقم هاتف صحيح");
+            window.مستخدم = { نوع, اسم: 'بائع', رقم };
+            انتقال('view-dashboard');
+        }
+    };
+
+    window.نشر = () => {
+        const عنوان = document.getElementById('عنوان-منتج').value;
+        const سعر = document.getElementById('سعر-منتج').value;
+        const ملف = document.getElementById('صورة-ملف').files[0];
+
+        if(!عنوان || !سعر || !ملف) return alert("أكمل البيانات");
+
+        const قارئ = new FileReader();
+        قارئ.onload = (e) => {
+            push(رابط_المنتجات, { عنوان, سعر, صورة: e.target.result }).then(() => {
+                alert("تم النشر بنجاح!");
+                انتقال('view-store');
+            });
+        };
+        قارئ.readAsDataURL(ملف);
+    };
+
+    onValue(رابط_المنتجات, (snapshot) => {
+        const بيانات = snapshot.val();
+        const قائمة = document.getElementById('قائمة-المنتجات');
+        قائمة.innerHTML = '';
+        if(بيانات) {
+            Object.keys(بيانات).reverse().forEach(مفتاح => {
+                const م = بيانات[مفتاح];
+                const بطاقة = document.createElement('div');
+                بطاقة.className = 'بطاقة-منتج';
+                بطاقة.onclick = () => {
+                    document.getElementById('صورة-تفاصيل').src = م.صورة;
+                    document.getElementById('عنوان-تفاصيل').innerText = م.عنوان;
+                    document.getElementById('سعر-تفاصيل').innerText = م.سعر + " د.ج";
+                    document.getElementById('تفاصيل-المنتج').style.display = 'flex';
+                };
+                بطاقة.innerHTML = `<img src="${م.صورة}" class="صورة-منتج"><b>${م.عنوان}</b><div class="سعر-منتج">${م.سعر} د.ج</div>`;
+                قائمة.appendChild(بطاقة);
+            });
+        }
+    });
+
+    window.إغلاق = () => document.getElementById('تفاصيل-المنتج').style.display = 'none';
+    window.رئيسية = () => {
+        if(window.مستخدم.نوع === 'seller') انتقال('view-dashboard');
+        else انتقال('view-store');
+    };
+    window.حسابي = () => alert(`الاسم: ${window.مستخدم.اسم}\nالهاتف: ${window.مستخدم.رقم}`);
+</script>
+</body>
+</html>
